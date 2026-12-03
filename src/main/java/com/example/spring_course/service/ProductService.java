@@ -2,25 +2,32 @@ package com.example.spring_course.service;
 
 import com.example.spring_course.controller.model.request.ProductRequest;
 import com.example.spring_course.controller.model.response.ProductResponse;
+import com.example.spring_course.kafka.model.ProductEvent;
+import com.example.spring_course.kafka.model.ProductEventType;
 import com.example.spring_course.repository.ProductRepository;
 import com.example.spring_course.repository.model.Product;
 import com.example.spring_course.service.mapper.ProductMapper;
 import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.cache.annotation.CachePut;
 import org.springframework.cache.annotation.Cacheable;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.Instant;
 import java.util.List;
+import java.util.UUID;
 
 @Service
 public class ProductService {
     private final ProductRepository productRepository;
     private final ProductMapper productMapper;
+    private final ApplicationEventPublisher eventPublisher;
 
-    public ProductService(ProductRepository productRepository, ProductMapper productMapper) {
+    public ProductService(ProductRepository productRepository, ProductMapper productMapper, ApplicationEventPublisher eventPublisher) {
         this.productRepository = productRepository;
         this.productMapper = productMapper;
+        this.eventPublisher = eventPublisher;
     }
 
     @Transactional
@@ -28,6 +35,7 @@ public class ProductService {
         Product product = productMapper.toEntity(request);
 
         Product savedProduct = productRepository.save(product);
+        publishProductEvent(ProductEventType.CREATED, savedProduct);
 
         return productMapper.toResponse(savedProduct);
     }
@@ -62,6 +70,7 @@ public class ProductService {
         product.setBrand(request.brand());
 
         Product updatedProduct = productRepository.save(product);
+        publishProductEvent(ProductEventType.UPDATED, updatedProduct);
 
         return productMapper.toResponse(updatedProduct);
     }
@@ -69,6 +78,24 @@ public class ProductService {
     @CacheEvict(value = "products", key = "#id")
     @Transactional
     public void delete(Long id) {
-        productRepository.deleteById(id);
+        productRepository.findById(id).ifPresent(product -> {
+            productRepository.delete(product);
+            publishProductEvent(ProductEventType.DELETED, product);
+        });
+    }
+
+    private void publishProductEvent(ProductEventType eventType, Product product) {
+        ProductEvent event = new ProductEvent(
+                UUID.randomUUID(),
+                eventType,
+                Instant.now(),
+                product.getId(),
+                product.getName(),
+                product.getCategory(),
+                product.getPrice()
+        );
+
+        // Evento applicativo interno: il publisher Kafka lo inoltra soltanto dopo il commit.
+        eventPublisher.publishEvent(event);
     }
 }
