@@ -1,0 +1,10 @@
+info:
+  name: External Users
+  type: folder
+
+request:
+  auth: inherit
+
+docs:
+  content: Integration endpoints for external users
+  type: text/markdown

@@ -1,0 +1,62 @@
+info:
+  name: Get Batch Job Status
+  type: http
+  seq: 2
+  tags:
+    - Batch Jobs
+
+http:
+  method: GET
+  url: "{{baseUrl}}/api/batch/jobs/:executionId"
+  params:
+    - name: executionId
+      value: ""
+      type: path
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: 200 Response
+    description: OK
+    request:
+      url: "{{baseUrl}}/api/batch/jobs/:executionId"
+      method: GET
+      params:
+        - name: executionId
+          value: ""
+          type: path
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "executionId": 0,
+            "jobName": "",
+            "status": "",
+            "exitCode": "",
+            "exitDescription": "",
+            "steps": [
+              {
+                "stepName": "",
+                "status": "",
+                "readCount": 0,
+                "writeCount": 0,
+                "filterCount": 0,
+                "readSkipCount": 0,
+                "processSkipCount": 0,
+                "writeSkipCount": 0,
+                "commitCount": 0
+              }
+            ]
+          }

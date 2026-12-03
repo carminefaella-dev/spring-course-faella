@@ -1,0 +1,66 @@
+info:
+  name: Create Catalog Product (Admin)
+  type: http
+  seq: 5
+  tags:
+    - Catalog (MongoDB)
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/catalog/products/admin/create"
+  body:
+    type: json
+    data: |-
+      {
+        "name": "",
+        "description": "",
+        "price": 0,
+        "category": "",
+        "brand": "",
+        "technicalDetails": {}
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: 201 Response
+    description: Created
+    request:
+      url: "{{baseUrl}}/api/catalog/products/admin/create"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+            "name": "",
+            "description": "",
+            "price": 0,
+            "category": "",
+            "brand": "",
+            "technicalDetails": {}
+          }
+    response:
+      status: 201
+      statusText: Created
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "id": "",
+            "name": "",
+            "description": "",
+            "price": 0,
+            "category": "",
+            "createdAt": "",
+            "brand": "",
+            "technicalDetails": {}
+          }

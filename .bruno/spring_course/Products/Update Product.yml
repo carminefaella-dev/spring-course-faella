@@ -1,0 +1,70 @@
+info:
+  name: Update Product
+  type: http
+  seq: 4
+  tags:
+    - Products
+
+http:
+  method: PUT
+  url: "{{baseUrl}}/api/products/:id"
+  params:
+    - name: id
+      value: ""
+      type: path
+  body:
+    type: json
+    data: |-
+      {
+        "name": "",
+        "description": "",
+        "price": 0,
+        "category": "",
+        "brand": ""
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: 200 Response
+    description: OK
+    request:
+      url: "{{baseUrl}}/api/products/:id"
+      method: PUT
+      params:
+        - name: id
+          value: ""
+          type: path
+      body:
+        type: json
+        data: |-
+          {
+            "name": "",
+            "description": "",
+            "price": 0,
+            "category": "",
+            "brand": ""
+          }
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "id": 0,
+            "name": "",
+            "description": "",
+            "price": 0,
+            "category": "",
+            "brand": ""
+          }

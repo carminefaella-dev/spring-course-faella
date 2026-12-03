@@ -1,0 +1,16 @@
+databaseChangeLog:
+  - changeSet:
+      id: 005-add-external-code-to-products
+      author: admin
+      changes:
+        - addColumn:
+            tableName: products
+            columns:
+              - column:
+                  name: external_code
+                  type: VARCHAR(100)
+
+        - addUniqueConstraint:
+            tableName: products
+            columnNames: external_code
+            constraintName: uk_products_external_code

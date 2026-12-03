@@ -1,0 +1,54 @@
+info:
+  name: Start Product Import Job
+  type: http
+  seq: 1
+  tags:
+    - Batch Jobs
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/batch/products/import"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: 200 Response
+    description: OK
+    request:
+      url: "{{baseUrl}}/api/batch/products/import"
+      method: POST
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "executionId": 0,
+            "jobName": "",
+            "status": "",
+            "exitCode": "",
+            "exitDescription": "",
+            "steps": [
+              {
+                "stepName": "",
+                "status": "",
+                "readCount": 0,
+                "writeCount": 0,
+                "filterCount": 0,
+                "readSkipCount": 0,
+                "processSkipCount": 0,
+                "writeSkipCount": 0,
+                "commitCount": 0
+              }
+            ]
+          }

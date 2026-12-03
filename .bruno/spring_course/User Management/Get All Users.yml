@@ -1,0 +1,67 @@
+info:
+  name: Get All Users
+  type: http
+  seq: 2
+  tags:
+    - User Management
+
+http:
+  method: GET
+  url: "{{baseUrl}}/api/v1/getAllUser"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: UsersList
+    description: UsersList
+    request:
+      url: "{{baseUrl}}/api/v1/getAllUser"
+      method: GET
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          [
+            {
+              "firstName": "Mario",
+              "lastName": "Rossi",
+              "username": "mrossi",
+              "email": "mario.rossi@example.com"
+            }
+          ]
+  - name: 500 Response
+    description: Internal server error
+    request:
+      url: "{{baseUrl}}/api/v1/getAllUser"
+      method: GET
+    response:
+      status: 500
+      statusText: Internal Server Error
+      headers:
+        - name: Content-Type
+          value: "*/*"
+      body:
+        type: text
+        data: |-
+          [
+            {
+              "requestId": "",
+              "email": "",
+              "username": "",
+              "fullName": "",
+              "address": ""
+            }
+          ]
+
+docs: Returns the complete list of users registered in the system

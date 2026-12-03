@@ -1,0 +1,73 @@
+info:
+  name: Get User by Email
+  type: http
+  seq: 4
+  tags:
+    - User Management
+
+http:
+  method: GET
+  url: "{{baseUrl}}/api/v1/getUserByEmail/:email"
+  params:
+    - name: email
+      value: ""
+      type: path
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: UserFound
+    description: UserFound
+    request:
+      url: "{{baseUrl}}/api/v1/getUserByEmail/:email"
+      method: GET
+      params:
+        - name: email
+          value: ""
+          type: path
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          [
+            {
+              "firstName": "Mario",
+              "lastName": "Rossi",
+              "username": "mrossi",
+              "email": "mario.rossi@example.com"
+            }
+          ]
+  - name: 404 Response
+    description: User not found
+    request:
+      url: "{{baseUrl}}/api/v1/getUserByEmail/:email"
+      method: GET
+      params:
+        - name: email
+          value: ""
+          type: path
+    response:
+      status: 404
+      statusText: Not Found
+      headers:
+        - name: Content-Type
+          value: "*/*"
+      body:
+        type: text
+        data: |-
+          {
+            "message": "User not found"
+          }
+
+docs: Retrieves the user associated with the specified email address

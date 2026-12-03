@@ -1,0 +1,10 @@
+info:
+  name: User Management
+  type: folder
+
+request:
+  auth: inherit
+
+docs:
+  content: APIs for managing users (create, retrieve, update, delete)
+  type: text/markdown
