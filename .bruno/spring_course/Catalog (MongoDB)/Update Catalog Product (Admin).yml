@@ -1,0 +1,74 @@
+info:
+  name: Update Catalog Product (Admin)
+  type: http
+  seq: 6
+  tags:
+    - Catalog (MongoDB)
+
+http:
+  method: PUT
+  url: "{{baseUrl}}/api/catalog/products/admin/update/:id"
+  params:
+    - name: id
+      value: ""
+      type: path
+  body:
+    type: json
+    data: |-
+      {
+        "name": "",
+        "description": "",
+        "price": 0,
+        "category": "",
+        "brand": "",
+        "technicalDetails": {}
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: 200 Response
+    description: OK
+    request:
+      url: "{{baseUrl}}/api/catalog/products/admin/update/:id"
+      method: PUT
+      params:
+        - name: id
+          value: ""
+          type: path
+      body:
+        type: json
+        data: |-
+          {
+            "name": "",
+            "description": "",
+            "price": 0,
+            "category": "",
+            "brand": "",
+            "technicalDetails": {}
+          }
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "id": "",
+            "name": "",
+            "description": "",
+            "price": 0,
+            "category": "",
+            "createdAt": "",
+            "brand": "",
+            "technicalDetails": {}
+          }

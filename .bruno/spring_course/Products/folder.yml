@@ -1,0 +1,10 @@
+info:
+  name: Products
+  type: folder
+
+request:
+  auth: inherit
+
+docs:
+  content: Standard CRUD operations for products
+  type: text/markdown

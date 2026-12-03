@@ -1,0 +1,56 @@
+info:
+  name: Create External User
+  type: http
+  seq: 2
+  tags:
+    - External Users
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/external-users"
+  body:
+    type: json
+    data: |-
+      {
+        "name": "",
+        "username": "",
+        "email": ""
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: 200 Response
+    description: OK
+    request:
+      url: "{{baseUrl}}/api/external-users"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+            "name": "",
+            "username": "",
+            "email": ""
+          }
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "id": 0,
+            "name": "",
+            "username": "",
+            "email": ""
+          }

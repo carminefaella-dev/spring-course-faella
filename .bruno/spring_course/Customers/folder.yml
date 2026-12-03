@@ -1,0 +1,10 @@
+info:
+  name: Customers
+  type: folder
+
+request:
+  auth: inherit
+
+docs:
+  content: Customer and order retrieval
+  type: text/markdown

@@ -1,0 +1,10 @@
+info:
+  name: Catalog (MongoDB)
+  type: folder
+
+request:
+  auth: inherit
+
+docs:
+  content: Public, user, and admin catalog operations on MongoDB
+  type: text/markdown

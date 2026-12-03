@@ -1,0 +1,73 @@
+info:
+  name: Get Users by First Name
+  type: http
+  seq: 3
+  tags:
+    - User Management
+
+http:
+  method: GET
+  url: "{{baseUrl}}/api/v1/getUserByName/:firstName"
+  params:
+    - name: firstName
+      value: ""
+      type: path
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: UsersFound
+    description: UsersFound
+    request:
+      url: "{{baseUrl}}/api/v1/getUserByName/:firstName"
+      method: GET
+      params:
+        - name: firstName
+          value: ""
+          type: path
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          [
+            {
+              "firstName": "Mario",
+              "lastName": "Rossi",
+              "username": "mrossi",
+              "email": "mario.rossi@example.com"
+            }
+          ]
+  - name: 404 Response
+    description: No users found with the specified first name
+    request:
+      url: "{{baseUrl}}/api/v1/getUserByName/:firstName"
+      method: GET
+      params:
+        - name: firstName
+          value: ""
+          type: path
+    response:
+      status: 404
+      statusText: Not Found
+      headers:
+        - name: Content-Type
+          value: "*/*"
+      body:
+        type: text
+        data: |-
+          {
+            "message": "No users found"
+          }
+
+docs: Retrieves all users matching the provided first name

@@ -1,6 +1,6 @@
 databaseChangeLog:
   - changeSet:
-      id: 001-create-products-table
+      id: 003-create-products-table
       author: developer
       changes:
         - createTable:

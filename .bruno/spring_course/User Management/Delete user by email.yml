@@ -1,0 +1,75 @@
+info:
+  name: Delete User by Email
+  type: http
+  seq: 6
+  tags:
+    - User Management
+
+http:
+  method: DELETE
+  url: "{{baseUrl}}/api/v1/deleteUser/:email"
+  params:
+    - name: email
+      value: ""
+      type: path
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: DeletedUser
+    description: DeletedUser
+    request:
+      url: "{{baseUrl}}/api/v1/deleteUser/:email"
+      method: DELETE
+      params:
+        - name: email
+          value: ""
+          type: path
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "firstName": "Mario",
+            "lastName": "Rossi",
+            "username": "mrossi",
+            "email": "mario.rossi@example.com"
+          }
+  - name: 404 Response
+    description: User not found
+    request:
+      url: "{{baseUrl}}/api/v1/deleteUser/:email"
+      method: DELETE
+      params:
+        - name: email
+          value: ""
+          type: path
+    response:
+      status: 404
+      statusText: Not Found
+      headers:
+        - name: Content-Type
+          value: "*/*"
+      body:
+        type: text
+        data: |-
+          {
+            "requestId": "",
+            "email": "",
+            "username": "",
+            "fullName": "",
+            "address": ""
+          }
+
+docs: Deletes an existing user identified by the provided email address

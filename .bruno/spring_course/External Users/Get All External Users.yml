@@ -1,0 +1,42 @@
+info:
+  name: Get All External Users
+  type: http
+  seq: 1
+  tags:
+    - External Users
+
+http:
+  method: GET
+  url: "{{baseUrl}}/api/external-users"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: 200 Response
+    description: OK
+    request:
+      url: "{{baseUrl}}/api/external-users"
+      method: GET
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          [
+            {
+              "id": 0,
+              "name": "",
+              "username": "",
+              "email": ""
+            }
+          ]
