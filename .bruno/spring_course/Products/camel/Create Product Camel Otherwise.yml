@@ -1,0 +1,62 @@
+info:
+  name: Create Product Camel Otherwise
+  type: http
+  seq: 3
+  tags:
+    - Products
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/products"
+  body:
+    type: json
+    data: |-
+      {
+        "name": "Logitech MX Master 3S",
+        "description": "Mouse wireless",
+        "price": 99.90,
+        "category": "Accessories",
+        "brand": "Logitech"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: 201 Response
+    description: Created
+    request:
+      url: "{{baseUrl}}/api/products"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+            "name": "",
+            "description": "",
+            "price": 0,
+            "category": "",
+            "brand": ""
+          }
+    response:
+      status: 201
+      statusText: Created
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "id": 0,
+            "name": "",
+            "description": "",
+            "price": 0,
+            "category": "",
+            "brand": ""
+          }
