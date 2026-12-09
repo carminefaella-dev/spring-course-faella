@@ -1,0 +1,62 @@
+info:
+  name: Create Product Camel
+  type: http
+  seq: 1
+  tags:
+    - Products
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/products"
+  body:
+    type: json
+    data: |-
+      {
+        "name": "Samsung OLED 65",
+        "description": "Smart TV 4K HDR",
+        "price": 1499.99,
+        "category": "TV",
+        "brand": "Samsung"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: 201 Response
+    description: Created
+    request:
+      url: "{{baseUrl}}/api/products"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+            "name": "",
+            "description": "",
+            "price": 0,
+            "category": "",
+            "brand": ""
+          }
+    response:
+      status: 201
+      statusText: Created
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "id": 0,
+            "name": "",
+            "description": "",
+            "price": 0,
+            "category": "",
+            "brand": ""
+          }
