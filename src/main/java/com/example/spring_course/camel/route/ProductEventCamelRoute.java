@@ -58,8 +58,7 @@ public class ProductEventCamelRoute extends RouteBuilder {
                                 : "uncategorized";
                         exchange.getMessage().setHeader("productCategory", category);
 
-                        exchange.getMessage().setHeader(
-                                Exchange.FILE_NAME,
+                        exchange.getMessage().setHeader(Exchange.FILE_NAME,
                                 event.productId() + "-" + event.eventId() + ".json");
 
                         if (event.price() != null && event.price().compareTo(BigDecimal.ZERO) < 0) {
