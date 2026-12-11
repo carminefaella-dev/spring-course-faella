@@ -10,17 +10,17 @@ http:
   url: "{{baseUrl}}/api/products/:id"
   params:
     - name: id
-      value: ""
+      value: "3"
       type: path
   body:
     type: json
     data: |-
       {
-        "name": "",
-        "description": "",
-        "price": 0,
-        "category": "",
-        "brand": ""
+        "name": "Monitor 4K 27 pollici OLED",
+        "description": "Display OLED UHD 144Hz con supporto USB-C e HDR",
+        "price": 549.00,
+        "category": "Monitors",
+        "brand": "VisionPlus"
       }
   auth: inherit
 
