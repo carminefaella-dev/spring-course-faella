@@ -12,11 +12,11 @@ http:
     type: json
     data: |-
       {
-        "name": "",
-        "description": "",
-        "price": 0,
-        "category": "",
-        "brand": ""
+        "name": "Monitor 4K 27 pollici",
+        "description": "Display IPS UHD con supporto USB-C",
+        "price": 389.00,
+        "category": "Monitors",
+        "brand": "VisionPlus"
       }
   auth: inherit
 
